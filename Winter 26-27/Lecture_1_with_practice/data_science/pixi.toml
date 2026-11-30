@@ -8,3 +8,10 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
+python = ">=3.15.2,<3.16"
+notebook = ">=7.6.5,<8"
+pandas = ">=3.1.1,<4"
+openpyxl = ">=3.1.5,<4"
+matplotlib = ">=3.11.2,<4"
+scikit-learn = ">=1.9.1,<2"
+ipykernel = ">=7.4.0,<8"
