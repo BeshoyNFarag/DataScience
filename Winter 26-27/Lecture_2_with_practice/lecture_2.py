@@ -1,43 +1,47 @@
-# import pandas as pd
+## before the task
 
-# df = pd.read_excel("world_population_excel_workbook.xlsx")
-
-# selected_countries = ["Colombia", "Egypt", "Palestine", "Syria", "Brazil", "Lebanon"]
-
-# print((df[df["Country"].str.contains("United")]).loc[:,"Country"])
+import pandas as pd 
+import numpy as np
+import matplotlib.pyplot as plt
 
 
+LEGO_history = pd.read_csv('LEGO.csv')
+# print(LEGO_HISTORY.head(7))
+# print(LEGO_HISTORY.shape)
+lego = LEGO_history[
+    (LEGO_history["date"] == LEGO_history["date"].max()) & # only most recent date
+    (LEGO_history["pieceCount"].isna() == False) # exclude merchandising
+    ].copy()
 
-# import pandas as pd
+# Task 1: Extreme models
+# How much does the most expensive current LEGO set cost? solved 
+# Which set has the most parts?
+# How much money do you have to spend to buy ALL current LEGO sets?
+# Which one has the longest name?
 
-# df = pd.read_csv("starwars.csv")
-# df = df.set_index( "name",drop= False)
-# df = df.filter(items= ["name", "sex", "homeworld"])
-# print(df)
+print(lego.columns)
+# most_expensive = lego[lego["price"] == lego["price"].max()]
+# print(most_expensive)
 
-# import pandas as pd
+# Which set has the most parts?
+# most_parts = lego[lego['pieceCount'] == lego['pieceCount'].max()]
+# print(most_parts['pieceCount'])
 
-# df = pd.read_csv("starwars.csv")
+# How much money do you have to spend to buy ALL current LEGO sets?
+# sum_money = lego['price'].sum()
+# print(sum_money)
 
-# df = df.sort_values(by= "mass", ascending= False)
-# print(df)
-
-
-# import pandas as pd
-
-# df = pd.read_excel("world_population_excel_workbook.xlsx")
-# df.set_index(["Continent", "Country"], inplace= True)
-# df.sort_index(inplace= True)
-
-# print(df.loc['Africa', 'Egypt'])
+# Which one has the longest name?
+# lego['nameLength'] = lego['name'].str.len()
+# print(lego[lego['nameLength'] == lego['nameLength'].max()])
 
 
-import pandas as pd
+# Task 2: Sets per theme
+# We want to determine the number of sets per topic group and organize the themes according to this number. The topic sizes should then also be visualized as a bar chart.
 
-df = pd.read_excel("world_population_excel_workbook.xlsx", sheet_name="world_population")
-print(df)
-df = df.groupby("Continent")
+lego_themes= lego.groupby('ageRange').size().sort_values()
 
-# print(df.mean(numeric_only=True))
-# print(df.count())
-print(df.min())
+print(lego_themes)
+
+lego_themes.plot.barh(figsize= (10,8))
+plt.show()
