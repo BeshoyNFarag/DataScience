@@ -22,7 +22,25 @@ import seaborn as sns
 
 #fuck it we still ball bro
 
-usb = pd.DataFrame({
-    "capacity": [16, 32, 64, 128, 256], 
-    "price": [6, 6.5, 8.5, 14, 28]
-})
+# usb = pd.DataFrame({
+#     "capacity": [16, 32, 64, 128, 256], 
+#     "price": [6, 6.5, 8.5, 14, 28]
+# })
+
+# fig, ax = plt.subplots(figsize=(10, 6))
+# ax.scatter(usb["capacity"], usb["price"])
+
+
+# usb_model= LinearRegression()
+# usb_model.fit(usb[["capacity"]], usb["price"])
+
+
+# ax.axline(xy1=(0, usb_model.intercept_), slope= usb_model.coef_[0], color= "red")
+# ax.set(xlim=0, ylim=0)
+
+# plt.show()
+
+## fuck it we still balling
+
+# TIPS data set
+# Modeling the relationship between total bill amount and tip amount using linear regression.
