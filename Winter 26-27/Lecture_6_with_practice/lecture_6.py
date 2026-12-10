@@ -44,3 +44,29 @@ import seaborn as sns
 
 # TIPS data set
 # Modeling the relationship between total bill amount and tip amount using linear regression.
+
+# tips= pd.read_csv("tips.csv")
+# fig, ax= plt.subplots(1,2,figsize= (10,4))
+
+# ax[0].scatter (tips["total_bill"],tips["tip"])
+# tips_model= LinearRegression()
+
+# tips_model.fit(tips[["total_bill"]], tips["tip"])
+# slope= tips_model.coef_[0]
+# intercept= tips_model.intercept_
+
+# ax[0].axline(xy1= (0, intercept), slope= slope, color= 'red')
+# ax[0].set(xlim=0, ylim=0)
+
+
+# predicted_tips= tips_model.predict(tips[["total_bill"]])
+# residual= tips["tip"] - predicted_tips
+
+# ax[1].scatter(tips["total_bill"], residual)
+# ax[1].axline(xy1= (0,0), slope=0, color= "red")
+
+
+# plt.show()
+
+
+##fuck we still balling
