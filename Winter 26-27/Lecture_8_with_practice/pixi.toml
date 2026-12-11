@@ -1,0 +1,16 @@
+[workspace]
+authors = ["Beshoy_N_Farag <beshoynady401@gmail.com>"]
+channels = ['conda-forge']
+name = "Lecture_8_with_practice"
+platforms = ['win-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = ">=3.15.2,<3.16"
+matplotlib = ">=3.11.2,<4"
+pandas = ">=3.1.2,<4"
+numpy = ">=2.5.5,<3"
+scikit-learn = ">=1.10.0,<2"
+seaborn = ">=0.13.2,<0.14"
